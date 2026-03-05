@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sandler Series Overview | Ignite OPS</title>
+  <style>
+    /* ── RESET & BASE ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #F0F2F5;
+      color: #1A1A2E;
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      background: #0A1628;
+      padding: 28px 40px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .site-header .logo-block h1 {
+      font-size: 1.6rem;
+      color: #C8A84B;
+      letter-spacing: 2px;
+      font-weight: 900;
+    }
+    .site-header .logo-block p {
+      color: #aab4c8;
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+    .site-header .badge {
+      background: #C8A84B;
+      color: #0A1628;
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 6px 14px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+    }
+
+    /* ── STEPPER NAV ── */
+    .stepper {
+      background: #1A2E4A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      padding: 0;
+      overflow-x: auto;
+    }
+    .step-item {
+      display: flex;
+      align-items: center;
+      padding: 14px 24px;
+      cursor: pointer;
+      transition: background 0.2s;
+      border-bottom: 3px solid transparent;
+    }
+    .step-item:hover { background: rgba(255,255,255,0.07); }
+    .step-item.active { border-bottom: 3px solid #C8A84B; }
+    .step-num {
+      background: #C8A84B;
+      color: #0A1628;
+      font-weight: 800;
+      font-size: 0.7rem;
+      border-radius: 50%;
+      width: 22px; height: 22px;
+      display: flex; align-items: center; justify-content: center;
+      margin-right: 8px;
+    }
+    .step-item.green .step-num { background: #4CAF50; color: white; }
+    .step-item.blue  .step-num { background: #2E86AB; color: white; }
+    .step-label { color: white; font-weight: 700; font-size: 0.85rem; letter-spacing: 1px; }
+    .step-arrow { color: #aab4c8; padding: 0 6px; font-size: 1rem; }
+
+    /* ── HERO SUBHEADER ── */
+    .hero-sub {
+      text-align: center;
+      padding: 36px 20px 10px;
+    }
+    .hero-sub h2 { font-size: 1.5rem; font-weight: 800; color: #0A1628; }
+    .hero-sub p  { color: #555; font-size: 0.92rem; margin-top: 6px; }
+
+    /* ── CARDS GRID ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 24px;
+    }
+
+    .track-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.09);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .track-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.14);
+    }
+
+    .card-header {
+      padding: 20px 24px 16px;
+      color: white;
+      position: relative;
+    }
+    .card-header.gold  { background: linear-gradient(135deg, #C8A84B, #e6c96a); }
+    .card-header.green { background: linear-gradient(135deg, #2E7D32, #4CAF50); }
+    .card-header.blue  { background: linear-gradient(135deg, #1A5276, #2E86AB); }
+
+    .card-header .track-name {
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+    .card-header .track-tagline {
+      font-size: 0.78rem;
+      opacity: 0.85;
+      margin-top: 4px;
+    }
+    .session-chip {
+      position: absolute;
+      top: 18px; right: 18px;
+      background: rgba(0,0,0,0.22);
+      color: white;
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .card-body { padding: 20px 24px; flex: 1; }
+
+    .card-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+    }
+    .card-row .icon {
+      font-size: 1rem;
+      min-width: 22px;
+      margin-top: 1px;
+    }
+    .card-row .row-content {}
+    .card-row .row-label {
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #888;
+      margin-bottom: 2px;
+    }
+    .card-row .row-text { color: #333; line-height: 1.4; }
+
+    .divider { border: none; border-top: 1px solid #EEEEEE; margin: 12px 0; }
+
+    .card-footer { padding: 0 24px 20px; }
+    .cta-btn {
+      display: block;
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .cta-btn:hover { opacity: 0.85; }
+    .cta-btn.gold  { background: #C8A84B; color: #0A1628; }
+    .cta-btn.green { background: #4CAF50; color: white; }
+    .cta-btn.blue  { background: #2E86AB; color: white; }
+
+    /* ── CERTIFICATION BANNER ── */
+    .cert-banner {
+      max-width: 1100px;
+      margin: 0 auto 28px;
+      padding: 0 24px;
+    }
+    .cert-banner-inner {
+      background: linear-gradient(135deg, #1B5E20, #4CAF50);
+      border-radius: 12px;
+      padding: 22px 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: white;
+    }
+    .cert-badge { font-size: 2.4rem; }
+    .cert-text h3 { font-size: 1.1rem; font-weight: 800; letter-spacing: 1px; }
+    .cert-text p  { font-size: 0.85rem; opacity: 0.85; margin-top: 4px; }
+
+    /* ── QUIZ BANNER ── */
+    .quiz-banner {
+      max-width: 1100px;
+      margin: 0 auto 32px;
+      padding: 0 24px;
+    }
+    .quiz-banner-inner {
+      background: #EEF4FB;
+      border: 1.5px solid #2E86AB;
+      border-radius: 12px;
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .quiz-banner-inner p { font-size: 0.95rem; color: #0A1628; font-weight: 600; }
+    .quiz-btn {
+      background: #2E86AB;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 22px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    /* ── STATS FOOTER ── */
+    .stats-footer {
+      background: #0A1628;
+      padding: 36px 24px 24px;
+    }
+    .stats-label {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #C8A84B;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    .stats-grid {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      max-width: 800px;
+      margin: 0 auto 28px;
+    }
+    .stat-box {
+      background: #1A2E4A;
+      border: 1px solid #C8A84B33;
+      border-radius: 10px;
+      padding: 18px 28px;
+      text-align: center;
+      min-width: 110px;
+    }
+    .stat-box .stat-val { font-size: 2rem; font-weight: 900; color: #C8A84B; }
+    .stat-box .stat-lbl { font-size: 0.72rem; color: #aab4c8; margin-top: 4px; }
+
+    .footer-copy {
+      text-align: center;
+      color: #556;
+      font-size: 0.75rem;
+      padding-top: 12px;
+      border-top: 1px solid #1A2E4A;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .site-header { flex-direction: column; gap: 12px; text-align: center; }
+      .cert-banner-inner { flex-direction: column; text-align: center; }
+      .quiz-banner-inner { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="logo-block">
+      <h1>⬡ IGNITE OPS</h1>
+      <p>Sales Enablement &amp; Training — 2026</p>
+    </div>
+    <div class="badge">SANDLER SERIES</div>
+  </header>
+
+  <!-- STEPPER NAV -->
+  <nav class="stepper">
+    <div class="step-item active">
+      <span class="step-num">1</span>
+      <span class="step-label">EVOLVE</span>
+    </div>
+    <span class="step-arrow">›</span>
+    <div class="step-item green">
+      <span class="step-num green">2</span>
+      <span class="step-label">ELEVATE</span>
+    </div>
+    <span class="step-arrow">›</span>
+    <div class="step-item">
+      <span class="step-num" style="background:#4CAF50;color:white;">🏅</span>
+      <span class="step-label" style="color:#4CAF50;">CERTIFICATION</span>
+    </div>
+    <span class="step-arrow">›</span>
+    <div class="step-item blue">
+      <span class="step-num" style="background:#2E86AB;">3</span>
+      <span class="step-label">EXCEL</span>
+    </div>
+  </nav>
+
+  <!-- HERO SUB -->
+  <div class="hero-sub">
+    <h2>Your Path to Sandler Mastery</h2>
+    <p>Three progressive tracks designed to build skills at every level — from foundation to mastery.</p>
+  </div>
+
+  <!-- TRACK CARDS -->
+  <div class="cards-grid">
+
+    <!-- EVOLVE -->
+    <div class="track-card">
+      <div class="card-header gold">
+        <div class="track-name">EVOLVE</div>
+        <div class="track-tagline">Foundation &amp; Core Mindset</div>
+        <span class="session-chip">9 Sessions · 90 min</span>
+      </div>
+      <div class="card-body">
+        <div class="card-row">
+          <span class="icon">🎯</span>
+          <div class="row-content">
+            <div class="row-label">Focus</div>
+            <div class="row-text">Core Sandler mindset, vocabulary, basic steps, and introductory concepts</div>
+          </div>
+        </div>
+        <div class="card-row">
+          <span class="icon">👥</span>
+          <div class="row-content">
+            <div class="row-label">Audience</div>
+            <div class="row-text">New to Sandler, new hires, or sellers needing a baseline</div>
+          </div>
+        </div>
+        <div class="card-row">
+          <span class="icon">✅</span>
+          <div class="row-content">
+            <div class="row-label">Cohort Criteria</div>
+            <div class="row-text">Mixed audience of all new participants</div>
+          </div>
+        </div>
+        <hr class="divider"/>
+        <div class="card-row">
+          <span class="icon">🗓</span>
+          <div class="row-content">
+            <div class="row-label">Schedule</div>
+            <div class="row-text">March – April &nbsp;|&nbsp; 9 Sessions &nbsp;|&nbsp; 90 Minutes each</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="#" class="cta-btn gold">View Schedule &nbsp;→</a>
+      </div>
+    </div>
+
+    <!-- ELEVATE -->
+    <div class="track-card">
+      <div class="card-header green">
+        <div class="track-name">ELEVATE</div>
+        <div class="track-tagline">Skill Building &amp; Live Application</div>
+        <span class="session-chip">11 Sessions · 90 min</span>
+      </div>
+      <div class="card-body">
+        <div class="card-row">
+          <span class="icon">🎯</span>
+          <div class="row-content">
+            <div class="row-label">Focus</div>
+            <div class="row-text">Stronger pain discovery, budget &amp; decision skills, live call application, and advanced conversations</div>
+          </div>
+        </div>
+        <div class="card-row">
+          <span class="icon">👥</span>
+          <div class="row-content">
+            <div class="row-label">Audience</div>
+            <div class="row-text">Reps &amp; managers who know the basics and need skill lift on real deals</div>
+          </div>
+        </div>
+        <div class="card-row">
+          <span class="icon">✅</span>
+          <div class="row-content">
+            <div class="row-label">Cohort Criteria</div>
+            <div class="row-text">Split into Sales Velocity cohorts: SMB, MM, Enterprise, Leaders</div>
+          </div>
+        </div>
+        <hr class="divider"/>
+        <div class="card-row">
+          <span class="icon">🗓</span>
+          <div class="row-content">
+            <div class="row-label">Schedule</div>
+            <div class="row-text">May – September &nbsp;|&nbsp; 11 Sessions &nbsp;|&nbsp; 90 Minutes each &nbsp;|&nbsp; Certification in October</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="#" class="cta-btn green">View Schedule &nbsp;→</a>
+      </div>
+    </div>
+
+    <!-- EXCEL -->
+    <div class="track-card">
+      <div class="card-header blue">
+        <div class="track-name">EXCEL</div>
+        <div class="track-tagline">Mastery-Level Leadership &amp; Coaching</div>
+        <span class="session-chip">8 Sessions · 90 min</span>
+      </div>
+      <div class="card-body">
+        <div class="card-row">
+          <span class="icon">🎯</span>
+          <div class="row-content">
+            <div class="row-label">Focus</div>
+            <div class="row-text">Mastery-level behavior change, coaching, account development, and leadership-level application of Sandler concepts</div>
+          </div>
+        </div>
+        <div class="card-row">
+          <span class="icon">👥</span>
+          <div class="row-content">
+            <div class="row-label">Audience</div>
+            <div class="row-text">Top performers, managers, and those preparing for advanced roles</div>
+          </div>
+        </div>
+        <div class="card-row">
+          <span class="icon">✅</span>
+          <div class="row-content">
+            <div class="row-label">Cohort Criteria</div>
+            <div class="row-text">Certification Earned &amp; Graduated from Elevate Series</div>
+          </div>
+        </div>
+        <hr class="divider"/>
+        <div class="card-row">
+          <span class="icon">🗓</span>
+          <div class="row-content">
+            <div class="row-label">Schedule</div>
+            <div class="row-text">May – September &nbsp;|&nbsp; 8 Sessions &nbsp;|&nbsp; 90 Minutes each</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="#" class="cta-btn blue">View Schedule &nbsp;→</a>
+      </div>
+    </div>
+
+  </div><!-- /cards-grid -->
+
+  <!-- CERTIFICATION BANNER -->
+  <div class="cert-banner">
+    <div class="cert-banner-inner">
+      <div class="cert-badge">🏅</div>
+      <div class="cert-text">
+        <h3>CERTIFICATION — October</h3>
+        <p>Earned upon completing the full Elevate Series. Certification is required to enroll in the Excel track.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ BANNER -->
+  <div class="quiz-banner">
+    <div class="quiz-banner-inner">
+      <p>❓ Not sure which track is right for you?</p>
+      <button class="quiz-btn">Take the Track Selector Quiz &nbsp;→</button>
+    </div>
+  </div>
+
+  <!-- STATS FOOTER -->
+  <footer class="stats-footer">
+    <div class="stats-label">Program at a Glance</div>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-val">3</div>
+        <div class="stat-lbl">Tracks</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">9</div>
+        <div class="stat-lbl">Evolve Sessions</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">11</div>
+        <div class="stat-lbl">Elevate Sessions</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">8</div>
+        <div class="stat-lbl">Excel Sessions</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">Oct</div>
+        <div class="stat-lbl">Certification</div>
+      </div>
+    </div>
+    <div class="footer-copy">Ignite OPS &nbsp;·&nbsp; Proprietary &amp; Confidential &nbsp;·&nbsp; Sales Enablement 2026</div>
+  </footer>
+
+</body>
+</html>
